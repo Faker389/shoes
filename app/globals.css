@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* STORIVIA Brand Colors */
+  --brand-black: #0E0E0E;
+  --brand-white: #F7F6F3;
+  --brand-red: #E8272A;
+  --brand-red-dark: #C41F22;
+  --brand-gray-100: #F0EFEC;
+  --brand-gray-300: #C8C6C0;
+  --brand-gray-500: #7A7872;
+  --brand-gray-700: #3A3936;
+  --brand-gray-900: #1A1918;
+  
+  /* Semantic tokens mapped to brand */
+  --background: var(--brand-white);
+  --foreground: var(--brand-black);
+  --card: var(--brand-white);
+  --card-foreground: var(--brand-black);
+  --popover: var(--brand-gray-900);
+  --popover-foreground: var(--brand-white);
+  --primary: var(--brand-red);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--brand-gray-100);
+  --secondary-foreground: var(--brand-black);
+  --muted: var(--brand-gray-100);
+  --muted-foreground: var(--brand-gray-500);
+  --accent: var(--brand-red);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--brand-red);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--brand-gray-300);
+  --input: var(--brand-gray-300);
+  --ring: var(--brand-red);
+  --radius: 0rem;
+}
+
+@theme inline {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Bebas Neue', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 6px;
+  
+  /* Brand colors for direct use */
+  --color-brand-black: var(--brand-black);
+  --color-brand-white: var(--brand-white);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-dark: var(--brand-red-dark);
+  --color-brand-gray-100: var(--brand-gray-100);
+  --color-brand-gray-300: var(--brand-gray-300);
+  --color-brand-gray-500: var(--brand-gray-500);
+  --color-brand-gray-700: var(--brand-gray-700);
+  --color-brand-gray-900: var(--brand-gray-900);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Bebas Neue display font utility */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Marquee animation for ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brand-gray-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-gray-700);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-gray-500);
+}
+
+/* Focus ring styling */
+:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}
+
+/* Skeleton shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--brand-gray-700) 0%,
+    var(--brand-gray-500) 50%,
+    var(--brand-gray-700) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
